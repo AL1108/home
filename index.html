@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Al Afif - Website</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <style>
+    /* Background Video */
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000; /* benarkan typo babackground -> background */
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100%;
+      width: 100%;
+      /* hilangkan overflow: hidden supaya scroll carousel bisa muncul tanpa garis putih */
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 100%;
+      background: #111;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 2px 4px rgba(255,255,255,0.1);
+      z-index: 10;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #0af;
+    }
+
+    .main-container {
+      flex: 1;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      position: relative;
+      overflow: visible; /* biar overflow scroll carousel muncul */
+      padding-bottom: 40px; /* beri ruang bawah supaya footer tidak menempel */
+      box-sizing: border-box;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      animation: slideIn 1s ease-out;
+      z-index: 5;
+      position: relative;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header-info {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .header-info h1 {
+      margin: 0;
+      font-size: 64px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .header-info p {
+      margin: 5px 0;
+      font-size: 18px;
+      color: #aaa;
+    }
+
+    /* Search Bar */
+    .search-container {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 400px;
+      background-color: #f1f1f1;
+      margin: 20px 0;
+    }
+
+    .search-input {
+      border: none;
+      padding: 10px 15px;
+      outline: none;
+      flex-grow: 1;
+      font-size: 16px;
+      background-color: transparent;
+      color: #000;
+    }
+
+    .search-input::placeholder {
+      color: #555;
+    }
+
+    .search-button {
+      background-color: #ddd;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .search-button:hover {
+      background-color: #ccc;
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      stroke: #333;
+    }
+
+    /* Visually hidden for accessibility */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Carousel */
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 40px;
+      width: 100%;
+      max-width: 900px;
+      padding: 0 20px;
+      box-sizing: border-box;
+      scroll-padding-left: 20px;
+      scroll-padding-right: 20px;
+      -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+      scrollbar-width: thin;
+      scrollbar-color: #555 transparent;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background-color: #555;
+      border-radius: 4px;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      scroll-snap-align: center;
+      min-width: 100%;
+      justify-items: center;
+    }
+
+    .app {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 20px;
+      transition: background 0.3s, transform 0.3s;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app:hover {
+      background: #333;
+      transform: scale(1.1);
+    }
+
+    .app img {
+      width: 32px;
+      height: 32px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 10px;
+      color: #ccc;
+      font-size: 14px;
+      background: transparent;
+      position: relative;
+      z-index: 10;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <video autoplay muted loop class="bg-video">
+    <source src="black.webm" type="video/webm" />
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="main-container">
+    <div class="content">
+      <div class="header-info">
+        <h1 id="clock">00:00:00</h1>
+        <p id="weather">Mendeteksi cuaca...</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <form action="/hasil-pencarian" method="get" style="display: contents;">
+          <label for="modern-search" class="visually-hidden">Cari</label>
+          <input type="search" id="modern-search" name="q" class="search-input" placeholder="Cari di sini..." required />
+          <button type="submit" class="search-button" aria-label="Cari">
+            <svg
+              class="search-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Carousel -->
+      <div class="carousel">
+        <div class="page">
+          <a href="https://telegram.org" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram" /></a>
+          <a href="https://www.instagram.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" /></a>
+          <a href="https://www.tiktok.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" /></a>
+          <a href="https://www.youtube.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" /></a>
+          <a href="https://www.facebook.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+          <a href="https://www.whatsapp.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" /></a>
+        </div>
+        <div class="page">
+          <a href="https://www.spotify.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/174/174872.png" alt="Spotify" /></a>
+          <a href="https://www.google.com/search?q=calculator" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt="Calculator" /></a>
+          <a href="https://www.strava.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968906.png" alt="Strava" /></a>
+          <a href="https://www.weather.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Weather" /></a>
+          <a href="https://calendar.google.com" class="app" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" alt="Calendar" /></a>
+          <a href="#" class="app"><img src="https://cdn-icons-png.flaticon.com/512/2089/2089799.png" alt="More" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Copyright &copy; 2025 Al Afif.</p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    async function getWeather() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          // Gunakan Open-Meteo API (gratis, tidak butuh API key)
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+          const data = await res.json();
+
+          if (data && data.current_weather) {
+            const weather = data.current_weather;
+            const temp = weather.temperature;
+            const cond = weather.weathercode;
+
+            let condition = "Cerah";
+            if (cond > 2) condition = "Berawan";
+
+            document.getElementById("weather").textContent =
+              `Cuaca di Lokasi Anda: ${condition}, Suhu sekitar ${temp}°C`;
+          }
+        }, () => {
+          document.getElementById("weather").textContent = "Tidak dapat mendeteksi lokasi.";
+        });
+      } else {
+        document.getElementById("weather").textContent = "Geolocation tidak tersedia.";
+      }
+    }
+
+    window.onload = getWeather;
+  </script>
+</body>
+</html>
